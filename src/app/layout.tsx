@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { AppShell } from "@/app/components/layout/app-shell";
+import { Toaster } from "@/app/components/ui/toast";
 import { TooltipProvider } from "@/app/components/ui/tooltip";
 import "./globals.css";
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <TooltipProvider>
-          <AppShell>{children}</AppShell>
+          <Toaster>{children}</Toaster>
         </TooltipProvider>
       </body>
     </html>

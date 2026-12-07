@@ -1,64 +1,70 @@
-import Link from "next/link";
-import {
-  Calculator,
-  ClipboardList,
-  FileText,
-  LayoutDashboard,
-  Users,
-} from "lucide-react";
+"use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowLeftRight } from "lucide-react";
+
+import { Brand } from "@/app/components/layout/brand";
+import { navigation, type Role } from "@/app/components/layout/navigation";
+import { UserCard } from "@/app/components/layout/user-card";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/app/components/ui/sidebar";
 
-const upcomingItems = [
-  { title: "Solicitações", icon: ClipboardList },
-  { title: "Clientes", icon: Users },
-  { title: "Documentos", icon: FileText },
-];
+export function AppSidebar({ role }: { role: Role }) {
+  const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+  const { label, items } = navigation[role];
 
-export function AppSidebar() {
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
-          <Calculator className="size-5" />
-          <span className="font-semibold">DashContábil</span>
-        </div>
+    <Sidebar className="print:hidden">
+      <SidebarHeader className="p-4">
+        <Brand />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Menu</SidebarGroupLabel>
+          <SidebarGroupLabel>{label}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
-              <SidebarMenuItem>
-                <SidebarMenuButton isActive render={<Link href="/" />}>
-                  <LayoutDashboard />
-                  <span>Início</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              {upcomingItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton disabled>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton
+                    size="lg"
+                    className="px-3 transition-all hover:translate-x-0.5 data-active:shadow-sm"
+                    isActive={pathname === item.href}
+                    render={<Link href={item.href} />}
+                    onClick={() => setOpenMobile(false)}
+                  >
                     <item.icon />
                     <span>{item.title}</span>
                   </SidebarMenuButton>
-                  <SidebarMenuBadge>em breve</SidebarMenuBadge>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter className="gap-3 p-3">
+        <UserCard role={role} />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton render={<Link href="/" />}>
+              <ArrowLeftRight />
+              <span>Trocar de perfil</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

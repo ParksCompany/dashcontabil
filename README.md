@@ -20,7 +20,7 @@ Acesse http://localhost:3000.
 
 ## Supabase
 
-Copie `.env.example` para `.env.local` e preencha a URL do projeto e a chave publicável. A página inicial funciona sem essas variáveis.
+Copie `.env.example` para `.env.local` e preencha a URL do projeto e a chave publicável. Enquanto o banco não existe, as solicitações ficam salvas no próprio navegador (`src/app/lib/requests/store.ts`) e o sistema funciona sem essas variáveis.
 
 ## Organização
 

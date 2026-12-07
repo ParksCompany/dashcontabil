@@ -9,7 +9,7 @@ src/app/
 ├── components/
 │   ├── ui/          componentes do shadcn/ui (base)
 │   ├── layout/      estrutura comum: menu, cabeçalho, casca da aplicação
-│   └── <domínio>/   componentes de cada área (ex.: dashboard, solicitacoes)
+│   └── <domínio>/   componentes de cada área (ex.: services, requests)
 ├── hooks/           hooks reutilizáveis
 ├── lib/             utilitários e integrações (ex.: supabase)
 ├── <rota>/page.tsx  páginas
