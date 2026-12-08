@@ -75,6 +75,12 @@ Acesse http://localhost:3000.
 
 Para limpar os dados, apague o armazenamento local do site no navegador.
 
+## Publicação
+
+Cada push na `main` publica o site no GitHub Pages (`.github/workflows/pages.yml`), em https://parkscompany.github.io/dashcontabil/. Em **Settings > Pages**, a origem (Source) precisa estar em **GitHub Actions**.
+
+O Pages serve apenas arquivos estáticos. Quando houver código no servidor (como o login com cookies), a hospedagem precisará mudar.
+
 ## Organização
 
 Todo o código fica em `src/app`:
